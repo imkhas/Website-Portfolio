@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { hyperspaceTransition } from './hyperspaceTransition'
-import { initPaintInteractions } from './paintInteractions'
 import { getLenis, setLenis } from '../smoothScroll'
 import About from './pages/About'
 import Resume from './pages/Resume'
@@ -92,12 +91,12 @@ const Home = () => {
   useEffect(() => {
     if (reduceMotion()) return
     const lenis = new Lenis({
-      duration: 1.4,
+      duration: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 1.1,
       touchMultiplier: 1.5,
     })
     setLenis(lenis)
@@ -107,7 +106,7 @@ const Home = () => {
     return () => { cancelAnimationFrame(raf); lenis.destroy(); setLenis(null) }
   }, [])
 
-  useEffect(() => initPaintInteractions(), [])
+
 
   useEffect(() => {
     const el = progressRef.current

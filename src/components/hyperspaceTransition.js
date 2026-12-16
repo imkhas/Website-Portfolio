@@ -1,5 +1,5 @@
-const DURATION = 1100
-const JUMP_AT = 470
+const DURATION = 520
+const JUMP_AT = 180
 const COLORS = ['#2b2620', '#c0491f', '#2f6f68', '#6f665a', '#8a3b1e', '#b8a888']
 let busy = false
 
